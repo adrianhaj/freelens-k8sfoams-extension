@@ -1,0 +1,245 @@
+/*
+ * The light theme. The k8sfoams stylesheet is dark only, so this file replaces its colors.
+ *
+ * The tokens are on .app, because the 3D view and the image exports read the tokens of .k8sfoams-root and draw for a
+ * dark background. Both stay dark.
+ */
+.k8sfoams-root.k8sfoams-light {
+  .app {
+    --bg: #f4f5f9;
+    --bg-2: #f7f8fb;
+    --bg-3: #eceef4;
+    --panel: #ffffff;
+    --panel-2: #ffffff;
+    --line: #dde0ea;
+    --line-2: #c5cad9;
+    --text: #1b2030;
+    --text-dim: #4b546a;
+    --text-soft: #656d83;
+    --ok: #047857;
+    --warn: #a15c07;
+    --danger: #c81e1e;
+    --info: #1d5fd1;
+
+    color: var(--text);
+    color-scheme: light;
+    background: var(--bg);
+  }
+
+  .sidebar,
+  .header {
+    background: var(--panel);
+  }
+
+  .seg button.seg-on,
+  .view-pill button.view-on:not(.view-3d) {
+    box-shadow: 0 1px 3px rgb(27 32 48 / 0.2);
+  }
+
+  .ctx-item:hover,
+  .audit-row:hover,
+  .icon-btn:hover,
+  .delta-row:hover,
+  .scatter-band:hover {
+    background: rgb(27 32 48 / 0.05);
+  }
+
+  .audit-row.audit-on {
+    background: rgb(27 32 48 / 0.09);
+  }
+
+  .delta-head:hover {
+    background: none;
+  }
+
+  .stat,
+  .zone-box:not(.zone-unlabelled) {
+    background: rgb(27 32 48 / 0.02);
+  }
+
+  .query-pop {
+    box-shadow: 0 14px 34px rgb(27 32 48 / 0.2);
+  }
+
+  .query-err,
+  .error-banner:not(.notice-banner) {
+    color: var(--danger);
+  }
+
+  .notice-banner {
+    color: #1e4a94;
+  }
+
+  .notice-banner button.snapshot-live {
+    color: white;
+  }
+
+  .overlay {
+    background: rgb(27 32 48 / 0.45);
+  }
+
+  .overlay-card {
+    box-shadow: 0 24px 80px -16px rgb(27 32 48 / 0.45);
+  }
+
+  .drop-overlay {
+    background: rgb(244 245 249 / 0.85);
+  }
+
+  .audit-pill {
+    background: none;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a3aabd;
+  }
+
+  /* The page sets these text colors inline, for a dark background. */
+  .node-util,
+  .topo-util,
+  .zone-util {
+    filter: brightness(0.6);
+  }
+
+  /* 2D map. The color of a node stays in its border, its dot and its containers. */
+  .node-card {
+    background: var(--panel) !important;
+  }
+
+  .node-card:hover {
+    box-shadow: 0 10px 24px -8px rgb(27 32 48 / 0.35);
+    filter: none;
+  }
+
+  .node-card.is-hypothetical {
+    background: transparent !important;
+  }
+
+  .node-header {
+    color: var(--text);
+    text-shadow: none;
+    background: rgb(27 32 48 / 0.04);
+  }
+
+  .node-header-dot {
+    box-shadow: none;
+    filter: brightness(0.85);
+  }
+
+  .pod-box {
+    background: rgb(27 32 48 / 0.06) !important;
+  }
+
+  .pod-label {
+    color: var(--text);
+    text-shadow: none;
+  }
+
+  .pod-audit {
+    filter: none;
+  }
+
+  .pod-empty {
+    color: var(--text-dim);
+  }
+
+  .pod-empty:not(.warn-danger, .warn-warn, .warn-info) {
+    background: repeating-linear-gradient(45deg, rgb(27 32 48 / 0.02) 0 4px, rgb(27 32 48 / 0.06) 4px 8px);
+    border-color: rgb(27 32 48 / 0.18);
+  }
+
+  /* 3D view: the dark tokens again, for its legend and its tooltip. */
+  .scene-3d {
+    --line: #232839;
+    --line-2: #2b3147;
+    --text: #e7eaf3;
+    --text-dim: #9aa3b8;
+    --text-soft: #6b7388;
+    --ok: #10b981;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --info: #60a5fa;
+
+    color: var(--text);
+    background-color: #07080c;
+  }
+
+  /* Delta and Scatter. */
+  .usage-view {
+    --band-low-text: #3557b8 !important;
+    --band-over: #d92d2d !important;
+  }
+
+  .usage-title em {
+    color: #3557b8;
+  }
+
+  .usage-bar .is-used {
+    background: #6c92f2;
+  }
+
+  .usage-bar .is-idle {
+    background: repeating-linear-gradient(135deg, rgb(108 146 242 / 0.35) 0 3px, transparent 3px 7px), #e6ecfd;
+    box-shadow: inset 0 0 0 1px #a9bdf3;
+  }
+
+  .usage-bar .is-free,
+  .usage-chip .no-usage-swatch {
+    border-color: #a3aabd;
+  }
+
+  .usage-chip[aria-pressed="true"],
+  .scatter-band[aria-pressed="true"] {
+    background: #e6ecfd;
+    border-color: #6c92f2;
+  }
+
+  .delta-row.is-peer {
+    background: #f0f4fe;
+  }
+
+  .delta-row.is-picked {
+    background: #e6ecfd;
+  }
+
+  .delta-tick,
+  .delta-pod-ns,
+  .delta-ratio small {
+    color: var(--text-dim);
+  }
+
+  .delta-pod-name {
+    color: var(--text);
+  }
+
+  .delta-num.is-in {
+    text-shadow: none;
+  }
+
+  .delta-num.is-over.is-in {
+    color: white;
+  }
+
+  /* Inline colors again: the first card is idle, the second is over the request. */
+  .delta-card:nth-child(1) .delta-card-value,
+  .delta-ratio span {
+    color: var(--band-low-text) !important;
+  }
+
+  .delta-card:nth-child(2) .delta-card-value,
+  .delta-ratio span[style*="255, 107, 107"] {
+    color: var(--band-over) !important;
+  }
+
+  .scatter-corner {
+    fill: var(--text-dim);
+  }
+
+  .scatter-zero {
+    fill: rgb(27 32 48 / 0.03);
+  }
+
+  .scatter-dot:not(.is-none, .is-peer, .is-picked, :hover, :focus-visible) {
+    stroke: white;
+  }
+}

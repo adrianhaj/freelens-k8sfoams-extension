@@ -1,4 +1,5 @@
 import { Common, Renderer } from "@freelensapp/extensions";
+import { observer } from "mobx-react";
 import { useEffect, useState } from "react";
 import {
   ADVISOR_COMPLETE,
@@ -50,6 +51,11 @@ const advisor: Advisor = {
   },
 };
 
+/** The dashboard in the theme of Freelens. */
+const ThemedDashboard = observer(({ api }: { api: DashboardApi }) => (
+  <Dashboard api={api} light={Renderer.Theme.activeTheme.get().type === "light"} />
+));
+
 /** The page of the cluster whose frame this is. */
 let shown: { id: string; cluster: KubeCluster; api: DashboardApi } | undefined;
 
@@ -75,7 +81,7 @@ function ClusterPage() {
     return () => cluster?.close();
   }, [cluster]);
 
-  return shown ? <Dashboard key={shown.id} api={shown.api} /> : null;
+  return shown ? <ThemedDashboard key={shown.id} api={shown.api} /> : null;
 }
 
 function DemoPage() {
@@ -87,7 +93,7 @@ function DemoPage() {
     );
   }, []);
 
-  return api && <Dashboard api={api} />;
+  return api && <ThemedDashboard api={api} />;
 }
 
 export default class K8sfoamsRenderer extends Renderer.LensExtension {

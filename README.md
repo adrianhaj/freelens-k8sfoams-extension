@@ -26,6 +26,7 @@ generated clusters, so you need neither Freelens nor a cluster.
 - On-demand node prices for AWS, Azure and GCP.
 - GPUs, ephemeral storage and HugePages.
 - Export to PNG, SVG, JSON and CSV, and a comparison with an earlier export.
+- A light and a dark theme, which follow the theme of Freelens. The 3D view and the exported images are always dark.
 - An optional AI advisor for an OpenAI-compatible API or a local model.
 
 The [k8sfoams documentation](https://mmpyro.github.io/k8s-pod-foamtree/) explains each view.

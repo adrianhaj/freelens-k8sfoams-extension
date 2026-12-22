@@ -23,6 +23,7 @@ pnpm knip:check
 - `src/renderer/kube-cluster.ts`: keeps the nodes and pods of a cluster in memory with LIST and WATCH.
 - `src/renderer/upstream-data.ts`: the prices and the demo clusters, with their churn.
 - `src/main/`: calls to cloud price APIs and to the language model. Main has the credentials and no CORS limits.
+- `src/renderer/light.css`: the light theme. k8sfoams is dark only, so a new color in its stylesheet can need a rule here.
 - `demo/`: the demo page as a website.
 
 The frontend modules share the object `k8s` of `src/renderer/k8s.ts`, which replaces `window`. They read `k8s.k8sApi`
@@ -42,6 +43,7 @@ pnpm test:unit
    `test/upstream/spec/`.
 3. `upstream.test.ts` and `demo-clusters.test.ts` replay these records against the port. Each failure is a change to
    port to `src/common/core/`.
+4. Look at each view of `pnpm demo` in light mode, because no test covers its colors.
 
 The records are the specification. Never change them by hand to make a test pass.
 
