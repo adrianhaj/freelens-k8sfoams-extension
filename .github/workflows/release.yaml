@@ -1,0 +1,70 @@
+name: Release
+
+# Releases the version in package.json. Start it by hand on main.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        run: |
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::Run this workflow on main"
+            exit 1
+          fi
+          tag="v$(jq -r .version package.json)"
+          if [ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then
+            echo "::error::$tag exists already. Change the version in package.json first"
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: version
+    uses: ./.github/workflows/ci.yaml
+
+  github:
+    needs: [version, check]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: extension
+      - run: |
+          for file in *.tgz; do sha256sum "$file" > "$file.sha256"; done
+          case "$TAG" in *-*) prerelease=true ;; *) prerelease=false ;; esac
+          gh release create "$TAG" ./*.tgz ./*.sha256 --target "$GITHUB_SHA" --generate-notes --prerelease="$prerelease"
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
+
+  # Off until the repository variable NPM_PUBLISH is "true". npm must first trust this workflow (see AGENTS.md).
+  npm:
+    if: vars.NPM_PUBLISH == 'true'
+    needs: [version, github]
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v7
+        with:
+          name: extension
+      - run: npm publish ./*.tgz --access public --tag ${{ contains(needs.version.outputs.tag, '-') && 'next' || 'latest' }}

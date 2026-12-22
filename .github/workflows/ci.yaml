@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # release.yaml releases the package that this workflow builds.
+  workflow_call:
 
 permissions:
   contents: read
@@ -28,3 +30,4 @@ jobs:
         with:
           name: extension
           path: "*.tgz"
+          if-no-files-found: error
