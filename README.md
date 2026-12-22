@@ -1,11 +1,19 @@
 # k8sfoams for Freelens
 
+[![CI](https://github.com/adrianhaj/freelens-k8sfoams-extension/actions/workflows/ci.yaml/badge.svg?branch=main)](https://github.com/adrianhaj/freelens-k8sfoams-extension/actions/workflows/ci.yaml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 A [Freelens](https://github.com/freelensapp/freelens) extension that shows where the requested CPU and memory of a
 cluster go, and how much room each node has left. It is a TypeScript port of
 [k8sfoams](https://github.com/mmpyro/k8s-pod-foamtree). It needs no Python and no second server.
 
 It shows **resource requests**, which are what the scheduler reserves. If the cluster runs metrics-server, the _Delta_
 and _Scatter_ views compare requests with live usage. The extension only reads from the cluster.
+
+**[Open the live demo](https://adrianhaj.github.io/freelens-k8sfoams-extension/)**. It runs in the browser with
+generated clusters, so you need neither Freelens nor a cluster.
+
+![The 2D map: one card per node, with its pods sized by their CPU requests](docs/images/map.png)
 
 ## Features
 
@@ -22,9 +30,20 @@ and _Scatter_ views compare requests with live usage. The extension only reads f
 
 The [k8sfoams documentation](https://mmpyro.github.io/k8s-pod-foamtree/) explains each view.
 
+| 3D view                                              | Nodes that could be removed                                |
+| ---------------------------------------------------- | ---------------------------------------------------------- |
+| ![The 3D view: one cube per pod](docs/images/3d.png) | ![The plan to remove nodes](docs/images/consolidation.png) |
+
 ## Install
 
-The extension needs Freelens 2.1 or newer. It has no release yet, so build it first:
+The extension needs Freelens 2.1 or newer.
+
+1. Download the `.tgz` file from the
+   [latest release](https://github.com/adrianhaj/freelens-k8sfoams-extension/releases/latest).
+2. Open _Extensions_ in Freelens, enter the path of the file and press _Install_.
+3. Choose _Enable_ in the menu of the extension, because Freelens keeps a package from a file disabled.
+
+To build the `.tgz` file yourself, you need Node.js 24 or newer and pnpm:
 
 ```bash
 pnpm install
@@ -32,15 +51,12 @@ pnpm build
 pnpm pack
 ```
 
-Then open _Extensions_ in Freelens, enter the path of the `.tgz` file and press _Install_.
-Freelens keeps a package from a file disabled, so choose _Enable_ in the menu of the extension.
-
 ## Use
 
 Connect to a cluster and open **k8sfoams** in its sidebar.
 
-To try it without a cluster, choose _Open the k8sfoams demo_ on the welcome page, or run _k8sfoams: Open the demo_ from
-the command palette. The demo clusters are generated, and their pods keep changing.
+To try it in Freelens without a cluster, choose _Open the k8sfoams demo_ on the welcome page, or run
+_k8sfoams: Open the demo_ from the command palette. The demo clusters are generated, and their pods keep changing.
 
 ### Permissions
 
@@ -81,6 +97,8 @@ pnpm lint:check
 ```
 
 [AGENTS.md](AGENTS.md) describes the code and how to take over a new k8sfoams release.
+
+Issues and pull requests are welcome. Each pull request needs a passing CI run and a review by the code owner.
 
 ## License
 
