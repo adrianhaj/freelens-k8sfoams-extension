@@ -8,5 +8,5 @@ export default defineConfig({
   base: "./",
   assetsInclude: ["**/*.gz"],
   plugins: [react()],
-  build: { target: "esnext", outDir: "../dist-demo", emptyOutDir: true },
+  build: { target: "esnext", outDir: "../dist-demo", emptyOutDir: true, license: { fileName: "licenses.md" } },
 });

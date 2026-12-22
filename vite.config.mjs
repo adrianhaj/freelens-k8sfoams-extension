@@ -101,6 +101,8 @@ export default defineConfig(({ mode }) => {
       target: "esnext",
       minify: false,
       sourcemap: true,
+      // The license texts of the bundled libraries, which must ship with them.
+      license: { fileName: `${name}.licenses.md` },
       emptyOutDir: entryPoint.emptyOutDir,
       lib: {
         entry: entryPoint.entry,

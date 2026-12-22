@@ -45,6 +45,17 @@ pnpm test:unit
 
 The records are the specification. Never change them by hand to make a test pass.
 
+## Release
+
+1. Change `version` in `package.json` in a PR and merge it.
+2. Start the workflow _Release_ on `main` from the Actions tab.
+
+The workflow stops if the tag of this version exists. It runs the checks of `ci.yaml`, then it creates the tag and a
+GitHub release with the package that the checks built, and its SHA-256 checksum.
+
+It publishes to npm only when the repository variable `NPM_PUBLISH` is `true`. Before you set it, publish the first
+version by hand, and then add `release.yaml` of this repository as a trusted publisher of the package on npmjs.com.
+
 ## Rules
 
 - `react`, `react-dom`, `mobx` and `mobx-react` come from Freelens. Import them by these names. `react-dom/client` is

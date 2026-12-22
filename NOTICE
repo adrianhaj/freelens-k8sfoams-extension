@@ -11,3 +11,7 @@ The build setup comes from freelens-example-extension
 (https://github.com/freelensapp/freelens-example-extension), Copyright (c)
 2025-2026 Freelens Authors, licensed under the MIT License. See
 LICENSES/freelens-example-extension-MIT.txt.
+
+The files dist/*.licenses.md of the package hold the licenses of the bundled
+libraries. LICENSES/data-uri-to-buffer-MIT.txt holds the license of
+data-uri-to-buffer, which has no license file of its own.
