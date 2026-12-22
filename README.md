@@ -13,6 +13,10 @@ and _Scatter_ views compare requests with live usage. The extension only reads f
 **[Open the live demo](https://adrianhaj.github.io/freelens-k8sfoams-extension/)**. It runs in the browser with
 generated clusters, so you need neither Freelens nor a cluster.
 
+[![Watch the one-minute demo video](docs/images/video.jpg)](https://adrianhaj.github.io/freelens-k8sfoams-extension/demo.mp4)
+
+The video shows the extension in Freelens with the demo clusters. An AI voice (Qwen3-TTS) reads the narration.
+
 ![The 2D map: one card per node, with its pods sized by their CPU requests](docs/images/map.png)
 
 ## Features
