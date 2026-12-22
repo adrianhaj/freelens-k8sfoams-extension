@@ -25,6 +25,8 @@ jobs:
       - run: pnpm test:unit
       - run: pnpm build
       - run: pnpm build:demo
+      - if: github.ref_type == 'tag'
+        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
       - run: pnpm pack
       - uses: actions/upload-artifact@v7
         with:
