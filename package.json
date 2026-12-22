@@ -1,6 +1,6 @@
 {
   "name": "freelens-k8sfoams-extension",
-  "version": "0.1.1",
+  "version": "0.0.0",
   "description": "Kubernetes resource requests per node and pod, with scheduling simulators, for Freelens",
   "repository": {
     "type": "git",

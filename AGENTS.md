@@ -49,11 +49,22 @@ The records are the specification. Never change them by hand to make a test pass
 
 ## Release
 
-1. Change `version` in `package.json` in a PR and merge it.
-2. Start the workflow _Release_ on `main` from the Actions tab.
+Push a tag on a commit of `main`. The tag gives the version:
 
-The workflow stops if the tag of this version exists. It runs the checks of `ci.yaml`, then it creates the tag and a
-GitHub release with the package that the checks built, and its SHA-256 checksum.
+```bash
+git switch main && git pull
+git tag v0.1.2 && git push origin v0.1.2
+```
+
+You can also create the tag with a release on the Releases page of GitHub.
+
+The workflow _Release_ stops if the tag is not a version or not on `main`. It runs the checks of `ci.yaml`, which put
+the version of the tag into the package. Then it creates the GitHub release, or uses the existing one, and adds the
+package and its SHA-256 checksum. A version with a suffix, such as `v0.2.0-beta.1`, becomes a prerelease if the workflow
+creates the release.
+
+The version in `package.json` stays `0.0.0`. Do not change it. A tag cannot move, so if a release fails because of the
+code, fix it on `main` and push a tag with the next version.
 
 It publishes to npm only when the repository variable `NPM_PUBLISH` is `true`. Before you set it, publish the first
 version by hand, and then add `release.yaml` of this repository as a trusted publisher of the package on npmjs.com.
