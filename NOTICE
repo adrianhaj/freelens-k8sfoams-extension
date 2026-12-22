@@ -1,0 +1,13 @@
+freelens-k8sfoams-extension
+Copyright 2026 adrianhaj
+
+This product is a TypeScript port of k8sfoams
+(https://github.com/mmpyro/k8s-pod-foamtree), by Michal Marszalek and
+contributors, licensed under the Apache License 2.0. The backend was rewritten
+from Python to TypeScript. The user interface was changed to run as a page of
+Freelens.
+
+The build setup comes from freelens-example-extension
+(https://github.com/freelensapp/freelens-example-extension), Copyright (c)
+2025-2026 Freelens Authors, licensed under the MIT License. See
+LICENSES/freelens-example-extension-MIT.txt.
