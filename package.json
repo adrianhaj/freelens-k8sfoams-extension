@@ -1,0 +1,94 @@
+{
+  "name": "freelens-k8sfoams-extension",
+  "version": "0.1.0",
+  "description": "Kubernetes resource requests per node and pod, with scheduling simulators, for Freelens",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adrianhaj/freelens-k8sfoams-extension.git"
+  },
+  "main": "dist/main.js",
+  "renderer": "dist/renderer.js",
+  "files": [
+    "dist/**/*",
+    "LICENSES",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">= 24.0.0",
+    "freelens": "^2.1.0"
+  },
+  "copyright": "© 2026 adrianhaj",
+  "license": "Apache-2.0",
+  "type": "module",
+  "author": "adrianhaj",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "biome": "pnpm dlx @biomejs/biome@2.6.11",
+    "biome:check": "pnpm biome check",
+    "biome:fix": "pnpm biome check --fix",
+    "biome:migrate": "pnpm biome migrate --write",
+    "lint": "pnpm lint:check",
+    "lint:check": "pnpm biome:check",
+    "lint:fix": "pnpm biome:fix",
+    "knip": "pnpm dlx knip@6.56.2 --dependencies --files --no-gitignore --no-config-hints",
+    "knip:check": "pnpm \"/^knip:(?!check\\$)/\"",
+    "knip:development": "pnpm knip",
+    "knip:production": "pnpm knip --production --strict",
+    "test": "pnpm test:unit",
+    "test:unit": "vitest run",
+    "type:check": "pnpm type:check:sources && pnpm type:check:tests && pnpm type:check:tooling && pnpm type:check:environments",
+    "type:check:sources": "tsc -p src/main && tsc -p src/renderer && tsc -p demo",
+    "type:check:tests": "tsc -p src/tsconfig.json",
+    "type:check:tooling": "tsc -p tsconfig.json",
+    "type:check:environments": "tsc -p environment-tests/tsconfig.main.json && tsc -p environment-tests/tsconfig.renderer.json && tsc -p environment-tests",
+    "build": "vite build && vite build --mode main",
+    "build:demo": "vite build --config vite.demo.config.mjs",
+    "dev": "pnpm \"/^dev:/\"",
+    "dev:main": "vite build --watch --mode main",
+    "dev:renderer": "vite build --watch --no-emptyOutDir",
+    "demo": "vite --config vite.demo.config.mjs",
+    "bump-version": "pnpm version --no-commit-hooks --no-git-checks --no-git-tag-version",
+    "pack:dev": "pnpm bump-version prerelease && pnpm build && pnpm clean:tgz && pnpm pack && pnpm dlx shx@0.4.0 ls \"$PWD/*.tgz\"",
+    "clean": "pnpm clean:dist",
+    "clean:dist": "pnpm dlx shx@0.4.0 rm -rf dist",
+    "clean:dts": "pnpm dlx shx@0.4.0 rm -f \"src/**/*.d.css.ts\" \"src/**/*.d.scss.ts\"",
+    "clean:node_modules": "pnpm dlx shx@0.4.0 rm -rf node_modules",
+    "clean:tgz": "pnpm dlx shx@0.4.0 rm -f \"*.tgz\"",
+    "clean:all": "pnpm \"/^clean:(?!all\\$)/\"",
+    "sync:upstream": "node scripts/upstream/sync.mjs"
+  },
+  "devDependencies": {
+    "@freelensapp/extensions": "2.2.0",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "electron": "44.13.3",
+    "esbuild": "0.28.2",
+    "jsdom": "31.3.0",
+    "mobx": "7.1.8",
+    "mobx-react": "10.0.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sass-embedded": "1.109.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  },
+  "keywords": [
+    "freelens",
+    "freelens-extension",
+    "kubernetes",
+    "k8sfoams",
+    "treemap"
+  ],
+  "packageManager": "pnpm@12.30.1",
+  "dependencies": {
+    "@aws-sdk/client-pricing": "^3.1194.0",
+    "google-auth-library": "^11.4.1",
+    "three": "0.186.1"
+  }
+}
