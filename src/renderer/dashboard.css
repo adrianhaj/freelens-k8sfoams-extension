@@ -14,6 +14,11 @@
   position: absolute;
 }
 
+/* Freelens gives every `code` element a light gray, which is hard to read in the light theme. */
+.k8sfoams-root code {
+  color: inherit;
+}
+
 /* The track of a slider has nearly the color of the sidebar, so only its thumb showed. */
 .k8sfoams-root .slider {
   background: var(--line-2);

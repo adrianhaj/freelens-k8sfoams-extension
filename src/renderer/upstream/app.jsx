@@ -704,6 +704,7 @@ function App() {
       setSelectedWorkload(null);
       setHoveredWorkload(null);
       setSim(null);
+      setFocused(null);
       setFitOpen(false);
       setConsolidationOpen(false);
       setReplicasOpen(false);
