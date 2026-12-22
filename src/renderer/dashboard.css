@@ -1,0 +1,13 @@
+.k8sfoams-root {
+  position: absolute;
+  inset: 0;
+  /* Above #lens-views, an opaque element that Freelens puts over global pages. */
+  z-index: 2;
+  overflow: hidden;
+}
+
+.k8sfoams-preferences-buttons {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 16px;
+}

@@ -1,0 +1,5 @@
+{
+  "extends": "../src/renderer/tsconfig.json",
+  "include": ["./**/*"],
+  "exclude": []
+}

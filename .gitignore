@@ -1,5 +1,7 @@
 *.d.ts
 *.gz
+!/src/common/upstream/*.gz
+!/test/upstream/spec/*.gz
 *.lock
 !mise.lock
 *.log
@@ -12,10 +14,14 @@
 
 !custom.d.ts
 !env.d.ts
+!/src/renderer/upstream/index.d.ts
 !*.d.css.ts
 !*.d.scss.ts
 
+__pycache__/
+
 /dist/
+/dist-demo/
 
 /freelens/
 
