@@ -210,7 +210,7 @@ function canvasBlob(canvas) {
 // Rasterise an SVG string at `scale`× its own size.
 function svgToPng(svg, scale) {
   return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    const url = `data:image/svg+xml,${encodeURIComponent(svg)}`;
     const img = new Image();
     img.onload = () => {
       URL.revokeObjectURL(url);

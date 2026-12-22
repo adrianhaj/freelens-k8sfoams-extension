@@ -44,7 +44,14 @@ const PATCHES = {
   "advisor.jsx": [
     { from: "the model the server is\n        configured with", to: "the model set in\n        Preferences" },
   ],
-  "export.jsx": [{ from: "getComputedStyle(document.documentElement)", to: `getComputedStyle(${HOST_ELEMENT})` }],
+  "export.jsx": [
+    { from: "getComputedStyle(document.documentElement)", to: `getComputedStyle(${HOST_ELEMENT})` },
+    // The content security policy of Freelens allows images from data: and not from blob:.
+    {
+      from: 'URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }))',
+      to: "`data:image/svg+xml,${encodeURIComponent(svg)}`",
+    },
+  ],
   "scene3d.jsx": [{ from: "getComputedStyle(document.documentElement)", to: `getComputedStyle(${HOST_ELEMENT})` }],
   "tweaks-panel.jsx": [
     { from: "Object.assign(window, {", to: "Object.assign(k8s, {" },
