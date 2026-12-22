@@ -34,6 +34,8 @@ const PATCHES = {
     { from: "    const { pathname, search } = window.location;\n", to: "" },
     { from: '    window.history.replaceState(null, "", `${pathname}${search}${hash}`);\n', to: "" },
     { from: '  { id: "link", label: "Copy link", hint: "current view", divider: true },\n', to: "" },
+    // Escape closes the node details too. k8sfoams 1.17.0 closes only the other dialogs.
+    { from: "      setFitOpen(false);\n      setConsolidationOpen(false);\n", to: "      setFocused(null);\n$&" },
     { from: "document.documentElement.style", to: `${HOST_ELEMENT}.style` },
     { from: 'ReactDOM.createRoot(document.getElementById("root")).render(<App />);', to: "export { App };" },
     {
