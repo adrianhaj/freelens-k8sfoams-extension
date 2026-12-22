@@ -14,6 +14,16 @@
   position: absolute;
 }
 
+/* The track of a slider has nearly the color of the sidebar, so only its thumb showed. */
+.k8sfoams-root .slider {
+  background: var(--line-2);
+}
+
+/* The refresh interval has no effect in Live mode. */
+.k8sfoams-root .slider:disabled {
+  display: none;
+}
+
 .k8sfoams-preferences-buttons {
   display: flex;
   gap: 8px;
