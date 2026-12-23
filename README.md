@@ -43,10 +43,15 @@ The [k8sfoams documentation](https://mmpyro.github.io/k8s-pod-foamtree/) explain
 
 The extension needs Freelens 2.1 or newer.
 
+In Freelens 2.2 or newer, open _Extensions_, choose the _Marketplace_ tab and search for `k8sfoams`. Press _Install_ and
+confirm.
+
+In Freelens 2.1, or to install a file:
+
 1. Download the `.tgz` file from the
    [latest release](https://github.com/adrianhaj/freelens-k8sfoams-extension/releases/latest).
 2. Open _Extensions_ in Freelens, enter the path of the file and press _Install_.
-3. Choose _Enable_ in the menu of the extension, because Freelens keeps a package from a file disabled.
+3. If the extension is disabled, choose _Enable_.
 
 To build the `.tgz` file yourself, you need Node.js 24 or newer and pnpm:
 
